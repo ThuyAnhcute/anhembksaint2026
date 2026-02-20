@@ -1,0 +1,123 @@
+:root {
+    --primary-green: #2E8B57; 
+    --dark-green: #1F633D;    
+    --pure-white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    background-color: #000;
+    background-image: url('./images/background_desktop.PNG'); 
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    width: 100vw;
+}
+
+.hidden { display: none !important; }
+
+.intro-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); 
+    z-index: 999999;
+    display: flex; justify-content: center; align-items: center;
+    transition: opacity 0.5s ease;
+}
+
+.intro-content {
+    background: rgba(255, 255, 255, 0.95); padding: 40px; border-radius: 20px;
+    text-align: center; box-shadow: 0 0 30px rgba(46, 139, 87, 0.5); 
+    border: 4px solid var(--primary-green); max-width: 90%;
+    animation: zoomIn 0.5s ease;
+}
+
+.intro-title { font-family: 'Pacifico', cursive; color: var(--primary-green); font-size: 40px; margin-bottom: 20px; }
+.intro-content p { font-size: 18px; margin-bottom: 20px; color: #333; font-weight: 500;}
+
+#username-input {
+    padding: 12px 20px; font-size: 18px; border: 2px solid var(--primary-green);
+    border-radius: 50px; outline: none; text-align: center; margin-bottom: 20px;
+    width: 100%; font-family: 'Quicksand', sans-serif; font-weight: 700; color: var(--dark-green);
+}
+
+#start-btn {
+    background: var(--primary-green); color: var(--pure-white); border: none; padding: 12px 40px;
+    font-size: 20px; border-radius: 50px; cursor: pointer; font-family: 'Quicksand', sans-serif;
+    font-weight: 700; transition: transform 0.2s, background 0.2s; box-shadow: 0 5px 15px rgba(46, 139, 87, 0.4);
+}
+#start-btn:hover { transform: scale(1.1); background: #0ec229; }
+
+@keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+#greeting-screen {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; 
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.65); 
+    overflow-y: auto; 
+}
+.greeting-content {
+    margin: auto;
+    padding: 60px 40px; 
+    max-width: 900px;
+    width: 100%;
+}
+
+.fade-in { animation: fadeIn 1.5s ease forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.greeting-wish {
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    font-size: 24px; 
+    color: var(--pure-white);
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.9);
+    line-height: 1.8;
+    white-space: pre-wrap; 
+    text-align: justify; 
+}
+
+.happy-text {
+    display: block;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 45px; 
+    letter-spacing: 4px;
+    color: var(--pure-white);
+    margin-top: 40px;
+    text-shadow: 0 0 10px var(--primary-green), 0 0 20px var(--dark-green); 
+}
+
+#music-control {
+    position: fixed; top: 20px; left: 20px; z-index: 99999; cursor: pointer;
+    color: var(--pure-white); font-size: 24px; width: 50px; height: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    background: rgba(0, 0, 0, 0.5); transition: all 0.3s ease;
+}
+#music-control:hover { background: rgba(46, 139, 87, 0.8); border-color: var(--pure-white); }
+
+@media (max-width: 768px) {
+    body { background-image: url('./images/background_mobile.png'); }
+    .intro-content { padding: 25px; max-width: 95%; } 
+    .greeting-content { 
+        padding: 80px 20px 40px 20px; 
+    }
+    .greeting-wish { 
+        font-size: 16px; 
+        line-height: 1.6; 
+    } 
+    .happy-text { 
+        font-size: 26px; 
+        letter-spacing: 2px;
+        margin-top: 30px; 
+    }
+    #music-control {
+        top: 15px; left: 15px; 
+        width: 40px; height: 40px; font-size: 18px;
+    }
+}

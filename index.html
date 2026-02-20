@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/png" href="./images/logo.jpg"/>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Happy Boy Day!">
+    <meta property="og:description" content="Nhấn vào đây nha...">
+    <title>Happy Boy Day</title>
+    <meta property="og:image" content="./images/thumbnail.jpg">
+    <script src="https://kit.fontawesome.com/72956b8baa.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Lora:wght@400;500&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="music-control" class="hidden">
+        <i class="fas fa-volume-up"></i>
+    </div>
+    <audio id="AudioMain" loop src="./Audio/bksaint.mp3"></audio>
+
+    <div id="intro-screen" class="screen intro-container">
+        <div class="intro-content">
+            <h1 class="intro-title" style="font-family: 'Dancing Script', cursive; font-size: 50px;">Chào bạn!</h1>
+            <p style="font-family: sans-serif; font-weight: bold;">Hãy cho chúng mình biết tên của bạn nhé:</p>
+            <input type="text" id="username-input" placeholder="Nhập tên của bạn..." autocomplete="off">
+            <button id="start-btn">Cùng unbox sít rịt nha</button>
+        </div>
+    </div>
+
+    <div id="greeting-screen" class="hidden">
+        <div class="greeting-content fade-in">
+            <div class="greeting-wish" id="final-wish">
+                </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
